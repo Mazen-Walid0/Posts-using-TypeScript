@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import type Post from "../models/post.interface";
 
 interface CreatePostFormProps {
@@ -10,13 +10,6 @@ export default function CreatePostForm({
   addPost,
   posts,
 }: CreatePostFormProps) {
-  useEffect(() => {
-    console.log("In CreatePostForm: " + posts.length);
-    console.log(
-      "In CreatePostForm: " + Math.max(...posts.map((post) => post.id)),
-    );
-  }, [posts]);
-
   const newId =
     posts.length > 0 ? Math.max(...posts.map((post) => post.id)) + 1 : 1;
 

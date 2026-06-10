@@ -9,10 +9,6 @@ const postApiCall = new PostAPICall();
 
 export default function App(): JSX.Element {
   const [posts, setPosts] = useState<Post[]>([]);
-  useEffect(() => {
-    console.log("In App: " + posts.length);
-    console.log("In App: " + Math.max(...posts.map((post) => post.id)));
-  }, [posts]);
 
   // Fetch Posts
   const fetchPosts = async () => {
