@@ -9,6 +9,10 @@ const postApiCall = new PostAPICall();
 
 export default function App(): JSX.Element {
   const [posts, setPosts] = useState<Post[]>([]);
+  useEffect(() => {
+    console.log("In App: " + posts.length);
+    console.log("In App: " + Math.max(...posts.map((post) => post.id)));
+  }, [posts]);
 
   // Fetch Posts
   const fetchPosts = async () => {
@@ -25,7 +29,7 @@ export default function App(): JSX.Element {
   // Add Post
   const addPost = async (newPost: Post) => {
     const result: Post = await postApiCall.createPost(newPost);
-    setPosts([result, ...posts]);
+    setPosts([{ ...result, id: newPost.id, userId: newPost.userId }, ...posts]);
   };
 
   useEffect(() => {
@@ -34,7 +38,7 @@ export default function App(): JSX.Element {
 
   return (
     <div className="container my-4">
-      <CreatePostForm addPost={addPost} />
+      <CreatePostForm addPost={addPost} posts={posts} />
       <table className="table table-bordered">
         <thead>
           <tr>

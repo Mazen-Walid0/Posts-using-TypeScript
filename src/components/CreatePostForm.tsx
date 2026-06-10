@@ -1,17 +1,33 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type Post from "../models/post.interface";
 
 interface CreatePostFormProps {
+  posts: Post[];
   addPost: (newPost: Post) => void;
 }
 
-export default function CreatePostForm({ addPost }: CreatePostFormProps) {
+export default function CreatePostForm({
+  addPost,
+  posts,
+}: CreatePostFormProps) {
+  useEffect(() => {
+    console.log("In CreatePostForm: " + posts.length);
+    console.log(
+      "In CreatePostForm: " + Math.max(...posts.map((post) => post.id)),
+    );
+  }, [posts]);
+
+  const newId =
+    posts.length > 0 ? Math.max(...posts.map((post) => post.id)) + 1 : 1;
+
+  const newUserId =
+    posts.length > 0 ? Math.max(...posts.map((post) => post.userId)) + 1 : 1;
   const [title, setTitle] = useState<string>("");
   const [body, setBody] = useState<string>("");
   // Form Submit Handler
   const formSubmitHandler = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    addPost({ title, body, userId: 202, id: 101 });
+    addPost({ title, body, userId: newUserId, id: newId });
     setTitle("");
     setBody("");
   };
@@ -23,6 +39,7 @@ export default function CreatePostForm({ addPost }: CreatePostFormProps) {
           type="text"
           className="form-control"
           placeholder="Post Title"
+          required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
@@ -32,6 +49,7 @@ export default function CreatePostForm({ addPost }: CreatePostFormProps) {
           type="text"
           className="form-control"
           placeholder="Post Body"
+          required
           value={body}
           onChange={(e) => setBody(e.target.value)}
         />
